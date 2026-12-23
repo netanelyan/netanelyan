@@ -56,7 +56,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .rest { padding: clamp(72px, 12vh, 150px) var(--gut) 40px; display: grid; gap: clamp(72px, 12vh, 140px); }
 .me { display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); gap: 40px 0; align-items: start; }
-.pics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; width: min(540px, 88%); } .pics figure { margin: 0; } .pics .wide { grid-column: 1 / -1; } .pics img { display: block; width: 100%; height: auto; } .pics figcaption { padding-top: 7px; font-size: 16px; line-height: 1.35; color: var(--soft); }
+.pics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; width: min(540px, 88%); } .pics figure { margin: 0; } .pics .wide { grid-column: 1 / -1; } .pics img { display: block; width: 100%; height: auto; } .gym img { aspect-ratio: 1.7; object-fit: cover; object-position: 50% 10%; } .pics figcaption { padding-top: 7px; font-size: 16px; line-height: 1.35; color: var(--soft); }
 .big { font-weight: 560; font-size: clamp(24px, 2.35vw, 36px); line-height: 1.2; letter-spacing: -.024em; max-width: 24em; text-wrap: pretty; } .big + .big { margin-top: .9em; }
 .facts { margin-top: 56px; max-width: 820px; } .facts div { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 2px 20px; padding: 12px 0; border-top: 1.5px solid var(--line); } .facts dt { color: var(--soft); } .facts dd { font-weight: 560; }
 .all h2, .end h2 { font-weight: 560; font-size: clamp(24px, 2.35vw, 36px); letter-spacing: -.024em; line-height: 1.2; }
@@ -69,7 +69,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .first { display: block; min-height: 0; } #relief { position: relative; height: min(92vw, 58svh); }
   .words { display: contents; } .say { position: relative; z-index: 1; padding: 84px var(--gut) 0; font-size: clamp(30px, 8.3vw, 52px); } .work { margin: 0 var(--gut); max-width: none; font-size: inherit; } .reach { padding: 26px var(--gut) 0; }
   .first { display: flex; flex-direction: column; } .say { order: 0; } #relief { order: 1; } .work { order: 2; } .reach { order: 3; } .hues { top: 18px; right: calc(var(--gut) - 11px); }
-  .row { padding: 13px 0; } .me { grid-template-columns: minmax(0, 1fr); } .pics { width: 100%; } .facts div { grid-template-columns: minmax(0, 1fr); }
+  .row { padding: 13px 0; } .me { grid-template-columns: minmax(0, 1fr); } .pics { display: flex; flex-wrap: wrap; width: 100%; } .pics figure { width: calc((100% - 12px) * .375); order: 1; } .pics .wide { width: calc((100% - 12px) * .625); order: 0; } .pics .home { order: 2; } .pics .gym { order: 3; } .gym img { aspect-ratio: auto; } .facts div { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 420px) { .row { grid-template-columns: 6.6em minmax(0, 1fr); } body { font-size: 17px; } }
 
@@ -103,7 +103,8 @@ dialog :focus-visible { outline-color: #fff; }
   <section class="me" id="about" aria-label="About">
     <div class="pics">
       <figure class="wide"><img src="img/boat.webp" alt="Netanel rowing a wooden boat on a mountain lake" width="1100" height="879" loading="lazy"><figcaption>Rowing in Slovakia</figcaption></figure>
-      <figure><img src="img/me.jpg" alt="Netanel taking a mirror photo in his room" width="750" height="1000" loading="lazy"><figcaption>At home</figcaption></figure>
+      <figure class="wide gym"><img src="img/gym.webp" alt="Netanel and two others in pink Fight Ashdod shirts, in front of kickboxing bags" width="1100" height="879" loading="lazy"><figcaption>At Fight Ashdod</figcaption></figure>
+      <figure class="home"><img src="img/me.jpg" alt="Netanel taking a mirror photo in his room" width="750" height="1000" loading="lazy"><figcaption>At home</figcaption></figure>
       <figure><img src="img/bench.webp" alt="Netanel on a bench next to a bronze statue of a seated man" width="600" height="800" loading="lazy"><figcaption>Good listener</figcaption></figure>
     </div>
     <div>
