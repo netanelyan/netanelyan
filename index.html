@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Netanel Yanchevsky</title>
 <meta name="description" content="Netanel Yanchevsky (Netanel Yan), developer from Ashdod, Israel. An operating system, a chip viewer, AI agents, games, bots and online stores.">
-<meta name="claude:search" content="A software developer's one-page portfolio in a single colour. The page's surface is made of thousands of small blocks that rise under the cursor and form a picture of each project: a chip, a terminal, a globe, toy bricks, a TV, a road and a server. Also has a colour switch, a short about section and a playful terminal.">
+<meta name="claude:search" content="A software developer's one-page portfolio in a single colour. The page's surface is made of thousands of small blocks that rise under the cursor and form a picture of each project: a chip, a terminal, a globe, a football shirt, toy bricks, a TV, a road and a server. Also has a colour switch, a short about section and a playful terminal.">
 <link rel="canonical" href="https://netanelyan.me/netanelyan/">
 <meta property="og:title" content="Netanel Yanchevsky">
 <meta property="og:description" content="I build all kinds of things.">
@@ -21,7 +21,7 @@
 @font-face { font-family: "Host Grotesk"; src: url(fonts/host-grotesk.woff2) format("woff2"); font-weight: 300 800; font-display: swap; }
 @font-face { font-family: "Plex Mono"; src: url(fonts/plex-mono-400.woff2) format("woff2"); font-display: swap; }
 /* One colour for the page and everything on it. The script sets these from COLOURS. */
-:root { --base: #15161B; --ink: #F4F4F1; --soft: #A2A6B3; --line: #F4F4F138; --panel: #23252E; --pop: #86B6FF; --photo: #86B6FF; --gut: clamp(20px, 4vw, 60px); }
+:root { --base: #15161B; --ink: #F4F4F1; --soft: #A2A6B3; --line: #F4F4F138; --panel: #23252E; --pop: #86B6FF; --gut: clamp(20px, 4vw, 60px); }
 * { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; background: var(--base); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
@@ -56,8 +56,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .rest { padding: clamp(72px, 12vh, 150px) var(--gut) 40px; display: grid; gap: clamp(72px, 12vh, 140px); }
 .me { display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); gap: 40px 0; align-items: start; }
-.pic { width: min(330px, 78%); background: var(--photo, transparent); border-bottom: 1.5px solid var(--line); }
-html:not([data-hue]) .pic, [data-hue="night"] .pic { border: 0; } .pic img { display: block; width: 100%; height: auto; padding: 9% 7% 0; }
+.pic { width: min(400px, 82%); } .pic img { display: block; width: 100%; height: auto; }
 .big { font-weight: 560; font-size: clamp(24px, 2.35vw, 36px); line-height: 1.2; letter-spacing: -.024em; max-width: 24em; text-wrap: pretty; } .big + .big { margin-top: .9em; }
 .facts { margin-top: 56px; max-width: 820px; } .facts div { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 2px 20px; padding: 12px 0; border-top: 1.5px solid var(--line); } .facts dt { color: var(--soft); } .facts dd { font-weight: 560; }
 .all h2, .end h2 { font-weight: 560; font-size: clamp(24px, 2.35vw, 36px); letter-spacing: -.024em; line-height: 1.2; }
@@ -70,7 +69,7 @@ html:not([data-hue]) .pic, [data-hue="night"] .pic { border: 0; } .pic img { dis
   .first { display: block; min-height: 0; } #relief { position: relative; height: min(92vw, 58svh); }
   .words { display: contents; } .say { position: relative; z-index: 1; padding: 84px var(--gut) 0; font-size: clamp(30px, 8.3vw, 52px); } .work { margin: 0 var(--gut); max-width: none; font-size: inherit; } .reach { padding: 26px var(--gut) 0; }
   .first { display: flex; flex-direction: column; } .say { order: 0; } #relief { order: 1; } .work { order: 2; } .reach { order: 3; } .hues { top: 18px; right: calc(var(--gut) - 11px); }
-  .row { padding: 13px 0; } .me { grid-template-columns: minmax(0, 1fr); } .pic { width: 210px; } .facts div { grid-template-columns: minmax(0, 1fr); }
+  .row { padding: 13px 0; } .me { grid-template-columns: minmax(0, 1fr); } .pic { width: min(300px, 78%); } .facts div { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 420px) { .row { grid-template-columns: 6.6em minmax(0, 1fr); } body { font-size: 17px; } }
 
@@ -102,7 +101,7 @@ dialog :focus-visible { outline-color: #fff; }
 </header>
 <main class="rest">
   <section class="me" id="about" aria-label="About">
-    <div class="pic"><img src="img/me.webp" alt="Netanel Yanchevsky" width="632" height="1552" loading="lazy"></div>
+    <div class="pic"><img src="img/me.jpg" alt="Netanel Yanchevsky taking a mirror photo in his room" width="750" height="1000" loading="lazy"></div>
     <div>
       <p class="big">I'm in my third year of <a href="https://www.magshimim.cyber.org.il/">Magshimim</a>, Israel's national cyber and programming excellence program. I like problems where the constraint is the interesting part.</p>
       <p class="big">I also founded BlackZ Ecommerce, a registered business, and I own each product end to end, from the code to the ad account.</p>
@@ -153,12 +152,13 @@ dialog :focus-visible { outline-color: #fff; }
   const SITES = [
     { domain: "tiyulplus.com", url: "https://www.tiyulplus.com", name: "Tiyul+", line: "AI travel agent in Hebrew" },
     { domain: "openfrequency.co.il", url: "https://openfrequency.co.il", name: "OpenFrequency", line: "Hebrew AI for online stores, paused" },
+    { domain: "hashofet.com", url: "https://hashofet.com", name: "Hashofet", line: "football shirts, in Hebrew" },
     { domain: "brickdealil.com", url: "https://brickdealil.com", name: "BrickDeal", line: "brick-set deals, run by bots" },
   ];
   const SKILLS = [
     { k: "Languages", v: ["C", "C++", "Rust", "x86-64 assembly", "TypeScript", "JavaScript", "Python", "C#", "Java", "Swift", "SQL", "Bash"] },
     { k: "Systems", v: ["UEFI", "Linux", "TCP protocols", "multi-threading", "memory mapping", "WinAPI", "WebAssembly", "WebGL2"] },
-    { k: "Web and data", v: ["Next.js", "React", "Node.js", "three.js", "Electron", "Supabase", "Postgres", "SQLite", "Playwright", "Shopify"] },
+    { k: "Web and data", v: ["Next.js", "React", "Node.js", "three.js", "Electron", "Supabase", "Postgres", "SQLite", "Playwright", "Shopify", "WooCommerce"] },
     { k: "AI", v: ["Claude API", "tool layers", "evals graded in code", "Claude Code"] },
     { k: "Growth", v: ["Meta Ads", "Pixel and Conversions API", "TikTok Ads", "Telegram and WhatsApp APIs"] },
     { k: "Spoken", v: ["Hebrew, native", "Russian, fluent", "English, professional"] },
@@ -184,6 +184,7 @@ dialog :focus-visible { outline-color: #fff; }
     { repo: "tiyul-plus", name: "Tiyul+", group: "ai", status: "active", live: "https://www.tiyulplus.com", line: "A Hebrew AI travel agent that plans real, mapped trips. 175 destinations.", stack: "Next.js, Supabase, Claude API" },
     { repo: "remind", name: "Remind", group: "web", status: "released", line: "An iPhone reminders app with a live widget, built without a Mac.", stack: "Swift, xtool" },
     { repo: "stash", name: "Stash", group: "web", status: "released", line: "A desktop editor for LLM prompts.", stack: "Electron, React" },
+    { repo: "hashofet", closed: true, name: "Hashofet", group: "web", status: "active", live: "https://hashofet.com", line: "My football shirt store, in Hebrew. Moved from Shopify to a custom WooCommerce build.", stack: "WooCommerce" },
     { repo: "brickdeal-website", name: "BrickDeal", group: "web", status: "active", live: "https://brickdealil.com", line: "An affiliate deals site for brick sets.", stack: "JavaScript" },
     { repo: "blackz-web", closed: true, name: "BlackZ web", group: "web", status: "active", live: "https://getblackz.com", line: "Front end for my e-commerce brands.", stack: "HTML, JS" },
     { repo: "clutch-archive", closed: true, name: "Clutch archive", group: "web", status: "released", line: "An offline copy of a closed storefront, 111 product pages, buying disabled.", stack: "HTML" },
@@ -208,7 +209,7 @@ dialog :focus-visible { outline-color: #fff; }
     { repo: "simple-browser", name: "Simple browser", group: "old", status: "old", line: "A web browser in C# Windows Forms. The first repo, 2021.", stack: "C#" },
   ];
   const ALIASES = { teder: "openfrequency-teder", toran: "openfrequency-toran", openfrequency: "openfrequency-web", tiyul: "tiyul-plus",
-    trivia: "magshimim-trivia", nyrf: "nyrf-os", os: "nyrf-os", fight: "ufc-game", brickdeal: "brickdeal-website", chess: "cpp-chess" };
+    trivia: "magshimim-trivia", shofet: "hashofet", hanuthashofet: "hashofet", nyrf: "nyrf-os", os: "nyrf-os", fight: "ufc-game", brickdeal: "brickdeal-website", chess: "cpp-chess" };
   const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
   const repoUrl = (p) => `https://github.com/${GH}/${p.repo}`;
   const find = (q) => {
@@ -326,7 +327,7 @@ dialog :focus-visible { outline-color: #fff; }
     const smooth = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
     const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = smooth(0, 1, x - i), g = smooth(0, 1, y - j), r = (a, b) => rnd((a * 374761 + b * 668265) | 0); return (r(i, j) * (1 - f) + r(i + 1, j) * f) * (1 - g) + (r(i, j + 1) * (1 - f) + r(i + 1, j + 1) * f) * g; };
     const inside = (x, y, a, b, w, h) => x >= a && y >= b && x < a + w && y < b + h;
-    const GLYPH = { ">": "10000,01000,00100,00010,00100,01000,10000", b: "10000,10000,11110,10001,10001,10001,11110", c: "00000,00000,01111,10000,10000,10000,01111", e: "00000,00000,01110,10001,11111,10000,01111", h: "10000,10000,11110,10001,10001,10001,10001", i: "00100,00000,01100,00100,00100,00100,01110", k: "10000,10010,10100,11000,10100,10010,10001", l: "01100,00100,00100,00100,00100,00100,01110", n: "00000,00000,11110,10001,10001,10001,10001", o: "00000,00000,01110,10001,10001,10001,01110", p: "00000,00000,11110,10001,11110,10000,10000", s: "00000,00000,01111,10000,01110,00001,11110" };
+    const GLYPH = { 0: "01110,10001,10001,10001,10001,10001,01110", 1: "00100,01100,00100,00100,00100,00100,01110", 7: "11111,00001,00010,00100,00100,00100,00100", 9: "01110,10001,10001,01111,00001,00001,01110", ">": "10000,01000,00100,00010,00100,01000,10000", b: "10000,10000,11110,10001,10001,10001,11110", c: "00000,00000,01111,10000,10000,10000,01111", e: "00000,00000,01110,10001,11111,10000,01111", h: "10000,10000,11110,10001,10001,10001,10001", i: "00100,00000,01100,00100,00100,00100,01110", k: "10000,10010,10100,11000,10100,10010,10001", l: "01100,00100,00100,00100,00100,00100,01110", n: "00000,00000,11110,10001,10001,10001,10001", o: "00000,00000,01110,10001,10001,10001,01110", p: "00000,00000,11110,10001,11110,10000,10000", s: "00000,00000,01111,10000,01110,00001,11110" };
     for (const k in GLYPH) GLYPH[k] = GLYPH[k].split(",");
     const CMDS = ["clock", "spin", "bench", "ps"];
     // Running-bond toy bricks: x, y, width, depth in studs
@@ -336,6 +337,8 @@ dialog :focus-visible { outline-color: #fff; }
     const vec = (la, lo) => { la *= Math.PI / 180; lo *= Math.PI / 180; return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]; };
     const TLV = vec(32.1, 34.8);
     const CLIENTS = [[8, 8], [54, 4], [98, 8], [8, 60], [54, 66], [98, 60]];
+
+    const SHIRTS = ["10", "7", "9"], cloth = (X, y) => X * X + (y - 4) * (y - 4) * 1.4 >= 72 && y < 76 && (X < 22 ? y >= 6 + X * .25 : y >= 11.5 + (X - 22) * .85 && y <= 29 + (X - 22) && X <= 36 + (42 - y) * .9);
 
     const PICS = {
       // The opening: nine small pictures on one board, all running
@@ -379,6 +382,19 @@ dialog :focus-visible { outline-color: #fff; }
           if (by(TLV, .9987)) { h += 6; o.a[i] = 1; }
           for (let k = 0; k < trail.length; k++) if (by(trail[k], k ? .99965 : .9988)) { h += k ? 3.4 : 6; o.a[i] = 1; break; }
           o.h[i] = h;
+        });
+      },
+      // A shirt that changes design, with a new number pressed onto it each time
+      shirt: (o, t) => {
+        const n = Math.floor(t / 3), k = t % 3, num = SHIRTS[n % 3], kind = n % 4, x0 = 60 - (num.length * 18 - 3) / 2;
+        o.each((x, y, i) => {
+          const X = Math.abs(x - 59.5), end = 36 + (42 - y) * .9 - X; if (!cloth(X, y)) return;
+          let h = 8 + 2.4 * smooth(0, 9, X < 22 ? 22 - X : end) + .8 * Math.sin(x * .21 + y * .06), a = 0;
+          if ([Math.floor((X + 3) / 6) % 2 === 1, Math.floor(y / 7) % 2 === 1, Math.abs(x - 22 - y) < 8, x > 59][kind] && X < 22) h += 2.2;
+          if (X >= 22 && end < 4 || y > 72 || X * X + (y - 4) * (y - 4) * 1.4 < 150) h = 12.5;
+          const gx = Math.floor((x - x0) / 3), d = Math.floor(gx / 6), gy = Math.floor((y - 28) / 3), g = gx >= 0 && k > .7 && GLYPH[num[d]];
+          if (g && gx % 6 < 5 && gy >= 0 && gy < 7 && g[gy][gx % 6] === "1") { h = 15 + 9 * (1 - smooth(.7, 1.3, k)); a = 1; }
+          o.h[i] = h; o.a[i] = a;
         });
       },
       bricks: (o, t) => {
@@ -429,7 +445,7 @@ dialog :focus-visible { outline-color: #fff; }
       },
     };
 
-    const TILES = ["chip", "os", "globe", "bricks", "tv", "road", "server", "fire", "list"], COLS = Array.from({ length: 38 }, (_, x) => Math.round(1 + x * 117 / 37)), ROWS = Array.from({ length: 26 }, (_, y) => Math.round(1 + y * 77 / 25));
+    const TILES = ["chip", "os", "globe", "shirt", "bricks", "tv", "road", "server", "fire"], COLS = Array.from({ length: 38 }, (_, x) => Math.round(1 + x * 117 / 37)), ROWS = Array.from({ length: 26 }, (_, y) => Math.round(1 + y * 77 / 25));
     let lit = -1;
     // Pictures that need their own drawing to read this small
     const MINI = {
@@ -437,6 +453,12 @@ dialog :focus-visible { outline-color: #fff; }
         if (x < 1 || y < 1 || x > 36 || y > 24) return [3.4, 0]; if (y < 5) return [y === 2 && (x === 3 || x === 5 || x === 7) ? 5 : 3.4, 0];
         const d = Math.abs(y - 14); if (d < 6 && x >= 14 - d - 1 && x <= 14 - d + 1) return [5, 1];
         return inside(x, y, 18, 17, 9, 3) && t % 1 < .55 ? [5, 1] : [.6, 0];
+      },
+      shirt: (x, y, t) => {
+        const X = Math.abs(x - 18.5), n = SHIRTS[Math.floor(t / 3) % 3], x0 = 19 - (n.length * 6 - 1) / 2, end = 12.5 + (14 - y) * .9 - X;
+        if (y > 24 || X * X + y * y < 11 || (X < 8 ? y < 1 + X * .25 : y < 3 + (X - 8) * .85 || y > 10 + (X - 8) || end < 0)) return [0, 0];
+        const gx = Math.floor(x - x0), g = gx >= 0 && GLYPH[n[Math.floor(gx / 6)]], gy = y - 9; if (g && gx % 6 < 5 && gy >= 0 && gy < 7 && g[gy][gx % 6] === "1") return [t % 3 < .5 ? 2.6 : 5, t % 3 < .5 ? 0 : 1];
+        return [X >= 8 && end < 1.5 || y > 23 || X * X + y * y < 22 ? 3.8 : 2.6, 0];
       },
       bricks: (x, y, t) => {
         const lift = (k) => 1.5 + 5 * smooth(.1, .9, Math.sin(t * 1.1 - k * 2.1)), k = y < 13 ? (x < 19 ? 0 : 1) : x < 10 ? 2 : x < 29 ? 3 : 4, X = x - [0, 19, -9, 10, 29][k], Y = y % 13;
@@ -453,11 +475,6 @@ dialog :focus-visible { outline-color: #fff; }
         const dx = (x - 18.5) / 9, dy = (y - 12.5) / 9, q = Math.hypot(dx, dy), n = noise(x * .3 + 9, y * .3 - t * 3.2) * .6 + noise(x * .55, y * .55 - t * 5) * .4;
         if (q < 1) { const f = Math.pow(1 - q, 1.1) * (7 + 13 * n); return [1 + f, f > 5.2 ? 1 : 0]; }
         const stone = q > 1.12 && q < 1.42 && Math.sin(Math.atan2(dy, dx) * 11) > -.55; return [stone ? 2.4 : 0, 0];
-      },
-      list: (x, y, t) => {
-        const k = Math.floor((y - 2) / 8), Y = y - 2 - k * 8, done = (t * .7) % 4 > k + .6; if (k < 0 || k > 2 || Y < 0 || Y > 5) return [.4, 0];
-        if (inside(x, Y, 3, 0, 6, 6)) { const edge = x === 3 || x === 8 || Y === 0 || Y === 5; return [edge ? 2.6 : done ? 4 : .4, done && !edge ? 1 : 0]; }
-        return inside(x, Y, 12, 1, [22, 15, 19][k], 3) ? [done ? 1 : 2.6, 0] : [.4, 0];
       },
     };
     const mk = () => ({ h: new Float32Array(CW * CH), a: new Float32Array(CW * CH), stride: false, each(f) {
@@ -549,7 +566,7 @@ dialog :focus-visible { outline-color: #fff; }
   ];
   const paint = (c, save) => {
     const s = document.documentElement.style; for (const k of ["base", "ink", "soft"]) s.setProperty("--" + k, c[k]);
-    s.setProperty("--line", c.ink + "38"); s.setProperty("--pop", c.id === "night" || c.id === "paper" ? c.accent : c.base); s.setProperty("--panel", c.panel || c.ink); s.setProperty("--photo", c.id === "night" ? c.accent : "transparent");
+    s.setProperty("--line", c.ink + "38"); s.setProperty("--pop", c.id === "night" || c.id === "paper" ? c.accent : c.base); s.setProperty("--panel", c.panel || c.ink);
     document.documentElement.dataset.hue = c.id; $("meta[name=theme-color]").content = c.base;
     relief.colour(c); $$("#hues button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === c.id)));
     if (save) { try { localStorage.setItem("hue", c.id); } catch (e) {} relief.ripple(); }
@@ -562,25 +579,26 @@ dialog :focus-visible { outline-color: #fff; }
     ["manhattan", "chip", "A whole chip in a browser tab", "Rust, WebAssembly and WebGL2, tested at 3.5 billion placements. The city here is its own density map of a test chip: the taller the block, the tighter that spot is packed."],
     ["nyrf-os", "os", "An operating system, from the bootloader up", "My own UEFI bootloader, kernel, memory paging, preemptive scheduler, terminal and shell, in C and assembly. Passes 10 of 10 scripted test runs in QEMU."],
     ["tiyul-plus", "globe", "A travel agent that speaks Hebrew", "Tell it where and when, and it plans a real, mapped trip. It picks only from a checked catalog of 175 destinations and 3,411 places, so it can't invent one."],
+    ["hashofet", "shirt", "A football shirt store, in Hebrew", "I ran it on Shopify, with a script that turned orders into the supplier's order sheets. Then I planned its move to a custom WooCommerce build and directed the AI agents that coded it."],
     ["brickdeal-website", "bricks", "Toy-brick deals, run by bots", "They find sets on AliExpress, check the prices and post the good ones every day."],
     ["leantv", "tv", "An Android TV without the ads", "My own home screen, plus a Raspberry Pi that turns a phone into the remote and lets a PS5 controller play on a Nintendo Switch."],
     ["outbound", "road", "An endless road in one HTML file", "You get a manual gearbox you can stall. The road, the cars and the engine sound are all generated while you drive."],
     ["magshimim-trivia", "server", "A game server with its own protocol", "Two of us built it in Magshimim: multi-threaded C++, a binary protocol over TCP, SQLite and a C# client."],
   ].map(([repo, pic, line, text]) => ({ p: PROJECTS.find(p => p.repo === repo), pic, line, text }));
-  const work = $("#work"), POSE = { board: [-.52, .9, .97], chip: [-.62, .74, .94], os: [-.36, 1, .98], globe: [-.2, 1.08, 1.26], bricks: [-.6, .86, .92], tv: [-.34, 1.02, 1], road: [-.2, .6, .98], server: [-.62, .86, 1.04] };
+  const work = $("#work"), POSE = { board: [-.52, .9, .97], chip: [-.62, .74, .94], os: [-.36, 1, .98], globe: [-.2, 1.08, 1.26], shirt: [-.3, 1.06, 1.1], bricks: [-.6, .86, .92], tv: [-.34, 1.02, 1], road: [-.2, .6, .98], server: [-.62, .86, 1.04] };
   let auto = 0, shown = -1;
   const activate = (i) => { shown = i; [...work.children].forEach((li, k) => li.classList.toggle("on", k === i)); const id = i < 0 ? "board" : TOP[i].pic; relief.show(id); relief.pose(...POSE[id]); };
   const hold = () => { clearTimeout(auto); auto = 0; };
   TOP.forEach((t, i) => {
     const id = "m" + i, b = el("button", { type: "button", class: "row", "aria-expanded": "false", "aria-controls": id }, [el("b", { text: t.p.name }), el("span", { text: t.line })]);
-    const links = el("p", {}, [t.p.live && el("a", { href: t.p.live, text: t.p.group === "games" ? "Play it" : "Open it" }), el("a", { href: repoUrl(t.p), text: "See the code" })]);
+    const links = el("p", {}, [t.p.live && el("a", { href: t.p.live, text: t.p.group === "games" ? "Play it" : "Open it" }), t.p.closed ? null : el("a", { href: repoUrl(t.p), text: "See the code" })]);
     const li = el("li", {}, [b, el("div", { class: "more", id }, el("div", {}, [el("p", { text: t.text }), links]))]);
     b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hold(); activate(i); } }); b.addEventListener("focus", () => { if (b.matches(":focus-visible")) { hold(); activate(i); } });
     b.onclick = () => { hold(); const open = !li.classList.contains("open"); [...work.children].forEach(o => { o.classList.remove("open"); o.firstChild.setAttribute("aria-expanded", "false"); }); li.classList.toggle("open", open); b.setAttribute("aria-expanded", String(open)); activate(open || !b.matches(":hover") ? (open ? i : -1) : i); };
     work.append(li);
   });
   relief.pose(...POSE.board);
-  // On the board, a tile points at its row, and a click opens it. The two extra tiles lead to the long list.
+  // On the board, a tile points at its row, and a click opens it. The extra tile leads to the long list.
   relief.hooks.over = (k) => { if (shown >= 0) return; if (auto && k >= 0) hold(); [...work.children].forEach((li, i) => li.classList.toggle("on", i === k)); };
   relief.hooks.pick = (k) => { if (k < TOP.length) $(".row", work.children[k]).click(); else $("#projects").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); return true; };
   $(".say").addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hold(); activate(-1); } });
