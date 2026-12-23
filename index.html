@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2315161B'/%3E%3Cpath d='M6 6h8v20H6zM18 6h8v8h-8z' fill='%2386B6FF'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js"); try { const h = localStorage.getItem("hue"), b = { sky: "#86B6FF", coral: "#FF5A36", lilac: "#B7A6FF", paper: "#E4E4E0" }[h]; if (b) { document.documentElement.dataset.hue = h; document.documentElement.style.setProperty("--base", b); } } catch (e) {}</script>
+<script>document.documentElement.classList.add("js"); try { if (localStorage.getItem("motion")) document.documentElement.dataset.motion = "on"; const h = localStorage.getItem("hue"), b = { sky: "#86B6FF", coral: "#FF5A36", lilac: "#B7A6FF", paper: "#E4E4E0" }[h]; if (b) { document.documentElement.dataset.hue = h; document.documentElement.style.setProperty("--base", b); } } catch (e) {}</script>
 <style>
 @font-face { font-family: "Host Grotesk"; src: url(fonts/host-grotesk.woff2) format("woff2"); font-weight: 300 800; font-display: swap; }
 @font-face { font-family: "Plex Mono"; src: url(fonts/plex-mono-400.woff2) format("woff2"); font-display: swap; }
@@ -25,7 +25,7 @@
 * { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; background: var(--base); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html:not([data-motion]) *, html:not([data-motion]) *::before, html:not([data-motion]) *::after { animation: none !important; transition: none !important; } }
 body { margin: 0; background: var(--base); color: var(--ink); font: 400 18px/1.5 "Host Grotesk", "Helvetica Neue", Arial, sans-serif; overflow-x: clip; }
 h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; font-weight: inherit; font-size: inherit; } ul { list-style: none; }
 a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1.5px; }
@@ -96,7 +96,7 @@ dialog :focus-visible { outline-color: #fff; }
   <div class="words">
     <h1 class="say">Netanel Yanchevsky <span>I'm building an operating system, a chip viewer and a travel agent that speaks Hebrew.</span></h1>
     <ul class="work" id="work" aria-label="Projects"></ul>
-    <p class="reach"><a href="mailto:natikyan153@gmail.com">Email</a><a href="https://github.com/netanelyan">GitHub</a><a href="https://www.linkedin.com/in/netanelyan">LinkedIn</a><button type="button" id="testBtn">Run the hire test</button></p>
+    <p class="reach"><a href="mailto:natikyan153@gmail.com">Email</a><a href="https://github.com/netanelyan">GitHub</a><a href="https://www.linkedin.com/in/netanelyan">LinkedIn</a><button type="button" id="testBtn">Run the hire test</button><button type="button" id="motion" hidden></button></p>
   </div>
   <div class="hues" id="hues" role="group" aria-label="Colour of the page"></div>
 </header>
@@ -134,7 +134,8 @@ dialog :focus-visible { outline-color: #fff; }
   const GH = "netanelyan", EMAIL = "natikyan153@gmail.com";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Someone whose computer asks for less motion gets a still page, and a button to turn motion on
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, reduce = calm && !document.documentElement.dataset.motion;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const el = (tag, attrs = {}, kids = []) => {
     const n = document.createElement(tag);
@@ -241,7 +242,7 @@ dialog :focus-visible { outline-color: #fff; }
   /* ---------- The relief: 14,976 blocks, one height each. WebGL2, no libraries. ---------- */
   const relief = (() => {
     const canvas = $("#relief"), gl = canvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance" });
-    if (!gl) { document.documentElement.classList.add("nogl"); return { show() {}, colour() {}, pose() {}, ripple() {} }; }
+    if (!gl) { document.documentElement.classList.add("nogl"); return { show() {}, colour() {}, pose() {}, ripple() {}, rest() {} }; }
     // Pictures are drawn on CW x CH cells. The margin around them catches shadows.
     const CW = 120, CH = 80, M = 12, W = CW + 2 * M, H = CH + 2 * M, N = W * H;
     const b64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -464,12 +465,12 @@ dialog :focus-visible { outline-color: #fff; }
       gl.uniformMatrix4fv(u.vp, false, cam);
       gl.clearColor(...col.base, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.drawArraysInstanced(gl.TRIANGLES, 0, 30, N);
     };
-    const frame = (ts) => { raf = 0; const dt = Math.min(.034, last ? (ts - last) / 1000 : .016); last = ts; step(dt); draw(); pace(dt); if (seen && !document.hidden && !(reduce && still())) raf = requestAnimationFrame(frame); else last = 0; };
+    const frame = (ts) => { raf = 0; const dt = Math.min(.034, last ? (ts - last) / 1000 : .016); last = ts; step(dt); draw(); pace(dt); if (seen && !resting && !document.hidden && !(reduce && still())) raf = requestAnimationFrame(frame); else last = 0; };
     // Slow machine: fewer pixels, same picture
     let slow = 0, ran = 0, q = 1; const pace = (dt) => { ran++; slow = slow * .95 + (dt > .024 ? .05 : 0); if (ran > 50 && slow > .6 && q > .5) { q *= .8; ran = 0; slow = 0; size(); } };
     const still = () => now - t0 > 2 && !drag && !ripples.length && now - moved > 1.2;
-    const wake = () => { if (!raf && seen) raf = requestAnimationFrame(frame); };
-    let col, moved = 0, drag = null;
+    const wake = () => { if (!raf && seen && !resting) raf = requestAnimationFrame(frame); };
+    let col, moved = 0, drag = null, resting = false;
     const colour = (c) => { const v = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255); col = { base: v(c.base), shade: v(c.shade), lite: v(c.lite), accent: v(c.accent) }; for (const k in col) gl.uniform3fv(u[k], col[k]); gl.uniform1f(u.lift, c.lift || .18); wake(); };
 
     addEventListener("pointermove", (e) => {
@@ -484,7 +485,7 @@ dialog :focus-visible { outline-color: #fff; }
     document.addEventListener("visibilitychange", wake);
     const seenIO = new IntersectionObserver((e) => { seen = e[0].isIntersecting; wake(); }); seenIO.observe(canvas);
     const sizeRO = new ResizeObserver(size); sizeRO.observe(canvas);
-    return { show, colour, ripple: (x, y) => { ripples.push({ x: x ?? W / 2, y: y ?? H / 2, t: now }); wake(); }, pose: (y, p, z) => { tyaw = y; tpitch = p; tzoom = z; wake(); }, get pic() { return pic; }, size };
+    return { show, colour, ripple: (x, y) => { ripples.push({ x: x ?? W / 2, y: y ?? H / 2, t: now }); wake(); }, pose: (y, p, z) => { tyaw = y; tpitch = p; tzoom = z; wake(); }, rest: (v) => { resting = v; wake(); }, size };
   })();
 
   /* ---------- One colour for the page ---------- */
@@ -541,8 +542,13 @@ dialog :focus-visible { outline-color: #fff; }
   showAll.onclick = () => { list.append(...items.slice(FIRST.length)); showAll.remove(); const a = $("a", items[FIRST.length]); if (a) a.focus({ preventScroll: true }); };
   $("#year").textContent = new Date().getFullYear();
 
-  const dlg = $("#test"), openTest = () => { if (!dlg.open) { dlg.showModal(); dlg.dispatchEvent(new Event("opened")); } };
-  $("#testBtn").onclick = openTest; $("#testClose").onclick = () => dlg.close(); dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  if (calm) {
+    const b = $("#motion"); b.hidden = false; b.textContent = reduce ? "Turn on motion" : "Turn off motion";
+    b.onclick = () => { try { reduce ? localStorage.setItem("motion", "on") : localStorage.removeItem("motion"); } catch (e) {} location.reload(); };
+  }
+
+  const dlg = $("#test"), openTest = () => { if (!dlg.open) { dlg.showModal(); relief.rest(true); dlg.dispatchEvent(new Event("opened")); } };
+  $("#testBtn").onclick = openTest; $("#testClose").onclick = () => dlg.close(); dlg.addEventListener("close", () => relief.rest(false)); dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   if (location.hash === "#test") openTest();
 
   /* ---------- The terminal ---------- */
