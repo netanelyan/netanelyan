@@ -2,7 +2,7 @@
 
 <p align="center">
   Low-level systems, Hebrew AI and automation · Ashdod, Israel<br>
-  <a href="https://netanelyan.github.io/netanelyan/"><b>Run the test live, then type <code>help</code> →</b></a>
+  <a href="https://netanelyan.me/netanelyan/#test"><b>Run the test live, then type <code>help</code> →</b></a>
 </p>
 
 ```text
@@ -28,13 +28,13 @@ $ ate run hire.tp --dut netanelyan
 <p align="center">
   <a href="mailto:natikyan153@gmail.com">Email</a> ·
   <a href="https://www.linkedin.com/in/netanelyan">LinkedIn</a> ·
-  <a href="https://netanelyan.github.io/netanelyan/">Website</a>
+  <a href="https://netanelyan.me/netanelyan/">Website</a>
 </p>
 
 <p align="center">
   <b>Live:</b>
   <a href="https://www.tiyulplus.com">tiyulplus.com</a> ·
-  <a href="https://openfrequency.co.il">openfrequency.co.il</a> ·
+  <a href="https://hashofet.com">hashofet.com</a> ·
   <a href="https://brickdealil.com">brickdealil.com</a>
 </p>
 
@@ -42,16 +42,16 @@ $ ate run hire.tp --dut netanelyan
 |---|---|---|
 | **[manhattan](https://github.com/netanelyan/manhattan)** | A whole chip in a browser tab | Rust → WASM · WebGL2 |
 | **[nyrf-os](https://github.com/netanelyan/nyrf-os)** | An OS from the bootloader up | C · asm · UEFI |
-| **[teder](https://github.com/netanelyan/openfrequency-teder)** | Hebrew slideshows for TikTok and Instagram | Node.js · Playwright |
-| **[toran](https://github.com/netanelyan/openfrequency-toran)** | WhatsApp sales agent for Israeli stores | TypeScript · Claude |
+| **teder** (private) | Hebrew slideshows for TikTok and Instagram | Node.js · Playwright |
+| **toran** (private) | WhatsApp sales agent for Israeli stores | TypeScript · Claude |
 | **[tiyul-plus](https://github.com/netanelyan/tiyul-plus)** | AI travel agent in Hebrew, [live](https://www.tiyulplus.com) | Next.js · Supabase |
 
 **Runs itself** · [brickdeal-automation](https://github.com/netanelyan/brickdeal-automation) · [brickdeal-social](https://github.com/netanelyan/brickdeal-social) · [tiyul-social](https://github.com/netanelyan/tiyul-social) · [shopify-order-automation](https://github.com/netanelyan/shopify-order-automation) · [leantv](https://github.com/netanelyan/leantv)
 
-**Games** · [last ember](https://netanelyan.github.io/lastember/) · [pixel fight night](https://netanelyan.github.io/ufc-game/) · [outbound](https://netanelyan.github.io/outbound/) · [vaelmoor](https://github.com/netanelyan/vaelmoor)
+**Games** · [last ember](https://netanelyan.github.io/lastember/) · [pixel fight night](https://netanelyan.github.io/ufc-game/) · [outbound](https://netanelyan.github.io/outbound/)
 
 **Tools** · [humanizer](https://github.com/netanelyan/humanizer) · [hebrew-voice](https://github.com/netanelyan/hebrew-voice) · [stash](https://github.com/netanelyan/stash) · [remind](https://github.com/netanelyan/remind)
 
-**Magshimim** · [trivia](https://github.com/netanelyan/magshimim-trivia) · [cpp-gallery](https://github.com/netanelyan/cpp-gallery) · [cpp-chess](https://github.com/netanelyan/cpp-chess) · [gifMaker](https://github.com/netanelyan/gifMaker)
+**Magshimim** · [trivia](https://github.com/netanelyan/magshimim-trivia) · [cpp-gallery](https://github.com/netanelyan/cpp-gallery) · [cpp-chess](https://github.com/netanelyan/cpp-chess) · [gifMaker](https://github.com/netanelyan/gif-maker)
 
 <p align="center"><i>If it can be automated, it will be.</i></p>

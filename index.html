@@ -156,7 +156,6 @@ dialog :focus-visible { outline-color: #fff; }
   /* ---------- Everything else lives in the terminal ---------- */
   const SITES = [
     { domain: "tiyulplus.com", url: "https://www.tiyulplus.com", name: "Tiyul+", line: "AI travel agent in Hebrew" },
-    { domain: "openfrequency.co.il", url: "https://openfrequency.co.il", name: "OpenFrequency", line: "Hebrew AI for online stores, paused" },
     { domain: "hashofet.com", url: "https://hashofet.com", name: "Hashofet", line: "football shirts, in Hebrew" },
     { domain: "brickdealil.com", url: "https://brickdealil.com", name: "BrickDeal", line: "brick-set deals, run by bots" },
   ];
@@ -182,10 +181,10 @@ dialog :focus-visible { outline-color: #fff; }
     { repo: "manhattan", name: "Manhattan", group: "sys", status: "active", live: "https://netanelyan.github.io/manhattan/", line: "Opens a whole chip in a browser tab, down to single cells. Tested at 3.5B placements.", stack: "Rust to WebAssembly, WebGL2" },
     { repo: "nyrf-os", name: "nyrf OS", group: "sys", status: "active", line: "An x86-64 OS from the bootloader up, with its own paging, heap, preemptive scheduler, terminal and shell. Passes 10 of 10 test runs.", stack: "C, x86-64 asm, UEFI" },
     { repo: "magshimim-trivia", name: "Trivia server", group: "sys", status: "released", line: "Multi-threaded C++ game server with a C# client, on our own binary TCP protocol. Built by two.", stack: "C++, C#, TCP, SQLite" },
-    { repo: "openfrequency-teder", closed: true, name: "Teder", group: "ai", status: "paused", live: "https://openfrequency.co.il", line: "Runs several Hebrew social accounts, from sources to finished TikTok and Instagram slideshows.", stack: "Node.js, SQLite, Playwright" },
+    { repo: "openfrequency-teder", closed: true, name: "Teder", group: "ai", status: "paused", line: "Runs several Hebrew social accounts, from sources to finished TikTok and Instagram slideshows.", stack: "Node.js, SQLite, Playwright" },
     { repo: "openfrequency-toran", closed: true, name: "Toran", group: "ai", status: "paused", line: "A Hebrew WhatsApp agent that answers, sells and follows up for online stores.", stack: "TypeScript, Postgres, Claude" },
     { repo: "openfrequency-accounts", closed: true, name: "OpenFrequency accounts", group: "ai", status: "paused", line: "One login for every OpenFrequency product. Google, email link or TOTP.", stack: "Node.js" },
-    { repo: "openfrequency-web", closed: true, name: "OpenFrequency web", group: "ai", status: "paused", live: "https://openfrequency.co.il", line: "The company site. One build script, no dependencies.", stack: "Node.js, Caddy" },
+    { repo: "openfrequency-web", closed: true, name: "OpenFrequency web", group: "ai", status: "paused", line: "The company site. One build script, no dependencies.", stack: "Node.js, Caddy" },
     { repo: "tiyul-plus", name: "Tiyul+", group: "ai", status: "active", live: "https://www.tiyulplus.com", line: "A Hebrew AI travel agent that plans real, mapped trips. 175 destinations.", stack: "Next.js, Supabase, Claude API" },
     { repo: "remind", name: "Remind", group: "web", status: "released", line: "An iPhone reminders app with a live widget, built without a Mac.", stack: "Swift, xtool" },
     { repo: "stash", name: "Stash", group: "web", status: "released", line: "A desktop editor for LLM prompts.", stack: "Electron, React" },
