@@ -46,7 +46,7 @@ $ ate run hire.tp --dut netanelyan
 | **toran** (private) | WhatsApp sales agent for Israeli stores | TypeScript · Claude |
 | **[tiyul-plus](https://github.com/netanelyan/tiyul-plus)** | AI travel agent in Hebrew, [live](https://www.tiyulplus.com) | Next.js · Supabase |
 
-**Runs itself** · [brickdeal-automation](https://github.com/netanelyan/brickdeal-automation) · [brickdeal-social](https://github.com/netanelyan/brickdeal-social) · [tiyul-social](https://github.com/netanelyan/tiyul-social) · [shopify-order-automation](https://github.com/netanelyan/shopify-order-automation) · [leantv](https://github.com/netanelyan/leantv)
+**Runs itself** · [brickdeal-automation](https://github.com/netanelyan/brickdeal-automation) · [leantv](https://github.com/netanelyan/leantv) · brickdeal-social, tiyul-social and shopify-order-automation (private)
 
 **Games** · [last ember](https://netanelyan.github.io/lastember/) · [pixel fight night](https://netanelyan.github.io/ufc-game/) · [outbound](https://netanelyan.github.io/outbound/)
 
