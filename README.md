@@ -46,11 +46,11 @@ $ ate run hire.tp --dut netanelyan
 | **toran** (private) | WhatsApp sales agent for Israeli stores | TypeScript · Claude |
 | **[tiyul-plus](https://github.com/netanelyan/tiyul-plus)** | AI travel agent in Hebrew, [live](https://www.tiyulplus.com) | Next.js · Supabase |
 
-**Runs itself** · [brickdeal-automation](https://github.com/netanelyan/brickdeal-automation) · [leantv](https://github.com/netanelyan/leantv) · brickdeal-social, tiyul-social and shopify-order-automation (private)
+**Runs itself** · [brickdeal-automation](https://github.com/netanelyan/brickdeal-automation) · [leantv](https://github.com/netanelyan/leantv)
 
 **Games** · [last ember](https://netanelyan.github.io/lastember/) · [pixel fight night](https://netanelyan.github.io/ufc-game/) · [outbound](https://netanelyan.github.io/outbound/)
 
-**Tools** · [humanizer](https://github.com/netanelyan/humanizer) · [hebrew-voice](https://github.com/netanelyan/hebrew-voice) · [stash](https://github.com/netanelyan/stash) · [remind](https://github.com/netanelyan/remind)
+**Tools** · [hebrew-voice](https://github.com/netanelyan/hebrew-voice) · [stash](https://github.com/netanelyan/stash) · [remind](https://github.com/netanelyan/remind)
 
 **Magshimim** · [trivia](https://github.com/netanelyan/magshimim-trivia) · [cpp-gallery](https://github.com/netanelyan/cpp-gallery) · [cpp-chess](https://github.com/netanelyan/cpp-chess) · [gifMaker](https://github.com/netanelyan/gif-maker)
 

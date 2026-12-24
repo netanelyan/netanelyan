@@ -189,19 +189,14 @@ dialog :focus-visible { outline-color: #fff; }
     { repo: "remind", name: "Remind", group: "web", status: "released", line: "An iPhone reminders app with a live widget, built without a Mac.", stack: "Swift, xtool" },
     { repo: "stash", name: "Stash", group: "web", status: "released", line: "A desktop editor for LLM prompts.", stack: "Electron, React" },
     { repo: "hashofet", closed: true, name: "Hashofet", group: "web", status: "active", live: "https://hashofet.com", line: "My football shirt store, in Hebrew. Moved from Shopify to a custom WooCommerce build.", stack: "WooCommerce" },
-    { repo: "brickdeal-website", closed: true, name: "BrickDeal", group: "web", status: "active", live: "https://brickdealil.com", line: "An affiliate deals site for brick sets.", stack: "JavaScript" },
+    { repo: "brickdeal-automation", name: "BrickDeal", group: "web", status: "active", live: "https://brickdealil.com", line: "A deals site for brick sets, fed by a Telegram bot with a human approval gate.", stack: "Node.js, Telegram" },
     { repo: "blackz-web", closed: true, name: "BlackZ web", group: "web", status: "active", live: "https://getblackz.com", line: "Front end for my e-commerce brands.", stack: "HTML, JS" },
     { repo: "clutch-archive", closed: true, name: "Clutch archive", group: "web", status: "released", line: "An offline copy of a closed storefront, 111 product pages, buying disabled.", stack: "HTML" },
-    { repo: "brickdeal-automation", name: "BrickDeal bot", group: "auto", status: "active", line: "A Telegram deal pipeline running 24/7, with a human approval gate.", stack: "Node.js, Telegram" },
-    { repo: "brickdeal-social", closed: true, name: "BrickDeal social", group: "auto", status: "active", line: "Turns deals into Hebrew TikTok slideshows and posts them on its own.", stack: "Node.js, TikTok" },
-    { repo: "tiyul-social", closed: true, name: "Tiyul Social", group: "auto", status: "active", line: "Drafts, renders and publishes Hebrew travel posts to TikTok and Instagram.", stack: "Node.js, Instagram" },
-    { repo: "shopify-order-automation", closed: true, name: "Order automation", group: "auto", status: "released", line: "Shopify orders in, a manufacturer's order sheet out.", stack: "Python" },
     { repo: "leantv", name: "LeanTV", group: "auto", status: "released", line: "An ad-free home screen for an Android TV box, plus a Raspberry Pi that controls the TV from a phone.", stack: "Java, Python, Raspberry Pi" },
     { repo: "vaelmoor", closed: true, name: "Vaelmoor", group: "games", status: "preview", line: "A first-person fantasy RPG in the browser.", stack: "three.js" },
     { repo: "lastember", name: "Last Ember", group: "games", status: "active", live: "https://netanelyan.github.io/lastember/", line: "Pixel-art survival. Keep the fire burning till dawn.", stack: "JavaScript" },
     { repo: "ufc-game", closed: true, name: "Pixel Fight Night", group: "games", status: "active", live: "https://netanelyan.github.io/ufc-game/", line: "Pixel-art MMA in one HTML file.", stack: "JavaScript" },
     { repo: "outbound", name: "Outbound", group: "games", status: "active", live: "https://netanelyan.github.io/outbound/", line: "An endless road and a manual gearbox you can stall.", stack: "three.js" },
-    { repo: "humanizer", name: "humanizer", group: "tools", status: "active", live: "https://netanelyan.github.io/humanizer/", line: "Rewrites English and Hebrew text, keeps .docx formatting intact.", stack: "Python, JS" },
     { repo: "hebrew-voice", name: "hebrew-voice", group: "tools", status: "released", line: "A Claude skill for Hebrew copy that sounds like a person.", stack: "Markdown" },
     { repo: "cpp-gallery", name: "cpp-gallery", group: "course", status: "released", line: "A photo album manager on SQLite and WinAPI.", stack: "C++" },
     { repo: "cpp-chess", name: "Chess", group: "course", status: "released", line: "Object-oriented chess.", stack: "C++" },
@@ -213,7 +208,7 @@ dialog :focus-visible { outline-color: #fff; }
     { repo: "simple-browser", name: "Simple browser", group: "old", status: "old", line: "A web browser in C# Windows Forms. The first repo, 2021.", stack: "C#" },
   ];
   const ALIASES = { teder: "openfrequency-teder", toran: "openfrequency-toran", openfrequency: "openfrequency-web", tiyul: "tiyul-plus",
-    trivia: "magshimim-trivia", shofet: "hashofet", hanuthashofet: "hashofet", nyrf: "nyrf-os", os: "nyrf-os", fight: "ufc-game", brickdeal: "brickdeal-website", chess: "cpp-chess" };
+    trivia: "magshimim-trivia", shofet: "hashofet", hanuthashofet: "hashofet", nyrf: "nyrf-os", os: "nyrf-os", fight: "ufc-game", brickdeal: "brickdeal-automation", chess: "cpp-chess" };
   const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
   const repoUrl = (p) => `https://github.com/${GH}/${p.repo}`;
   const find = (q) => {
@@ -583,8 +578,8 @@ dialog :focus-visible { outline-color: #fff; }
     ["manhattan", "chip", "A whole chip in a browser tab", "Rust, WebAssembly and WebGL2, tested at 3.5 billion placements. The city here is its own density map of a test chip: the taller the block, the tighter that spot is packed."],
     ["nyrf-os", "os", "An operating system, from the bootloader up", "My own UEFI bootloader, kernel, memory paging, preemptive scheduler, terminal and shell, in C and assembly. Passes 10 of 10 scripted test runs in QEMU."],
     ["tiyul-plus", "globe", "A travel agent that speaks Hebrew", "Tell it where and when, and it plans a real, mapped trip. It picks only from a checked catalog of 175 destinations and 3,411 places, so it can't invent one."],
-    ["hashofet", "shirt", "A football shirt store, in Hebrew", "I ran it on Shopify, with a script that turned orders into the supplier's order sheets. Then I planned its move to a custom WooCommerce build and directed the AI agents that coded it."],
-    ["brickdeal-website", "bricks", "Toy-brick deals, run by bots", "They find sets on AliExpress, check the prices and post the good ones every day."],
+    ["hashofet", "shirt", "A football shirt store, in Hebrew", "I ran it on Shopify first. Then I planned its move to a custom WooCommerce build and directed the AI agents that coded it."],
+    ["brickdeal-automation", "bricks", "Toy-brick deals, run by bots", "They find sets on AliExpress, check the prices and post the good ones every day."],
     ["leantv", "tv", "An Android TV without the ads", "My own home screen, plus a Raspberry Pi that turns a phone into the remote and lets a PS5 controller play on a Nintendo Switch."],
     ["outbound", "road", "An endless road in one HTML file", "You get a manual gearbox you can stall. The road, the cars and the engine sound are all generated while you drive."],
     ["magshimim-trivia", "server", "A game server with its own protocol", "Two of us built it in Magshimim: multi-threaded C++, a binary protocol over TCP, SQLite and a C# client."],
@@ -610,7 +605,7 @@ dialog :focus-visible { outline-color: #fff; }
   if (!reduce) { const turn = (i) => { auto = setTimeout(() => { if (document.hidden || scrollY > innerHeight * .6) return turn(i); activate(i < TOP.length ? i : -1); if (i < TOP.length) turn(i + 1); }, i ? 5200 : 4200); }; turn(0); }
 
   // The liveliest first, the rest one press away
-  const FIRST = ["tiyul-social", "lastember", "ufc-game", "remind", "brickdeal-automation", "stash", "hebrew-voice", "blackz-web", "shopify-order-automation"];
+  const FIRST = ["lastember", "ufc-game", "remind", "stash", "hebrew-voice", "blackz-web", "openfrequency-toran", "cpp-chess", "cpp-gallery"];
   const rank = (p) => { const i = FIRST.indexOf(p.repo); return i < 0 ? 99 : i; }, others = PROJECTS.filter(p => !TOP.some(t => t.p === p)).sort((a, b) => rank(a) - rank(b));
   const items = others.map(p => el("li", {}, [p.live || !p.closed ? el("a", { href: p.live || repoUrl(p) }, el("b", { text: p.name })) : el("b", { text: p.name }), p.status === "paused" ? el("em", { text: " paused" }) : !p.live && p.closed ? el("em", { text: " private" }) : null, el("span", { text: p.line })]));
   const list = $("#projList"), showAll = el("button", { type: "button", text: `Show the other ${others.length - FIRST.length}` });
