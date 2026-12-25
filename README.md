@@ -15,7 +15,7 @@ $ ate run hire.tp --dut netanelyan
   05  university courses ....... bar-ilan · 84.33 avg          PASS
   06  low-level systems ........ own OS · chip viewer · C++    PASS
   07  ships to production ...... 3 live sites                  PASS
-  08  runs a business .......... founder · BlackZ Ecommerce    PASS
+  08  runs a business .......... founder · BlackZ              PASS
   09  tolerates manual work .... 3 times, then a script        WARN
 
   8 passed · 1 warning · 0 failed
